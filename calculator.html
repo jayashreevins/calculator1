@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+     body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url(https://i.pinimg.com/1200x/5f/f2/80/5ff280f997298aa59f1bbd761edebd9c.jpg);
+      background-size: cover;
+}
+
+    .calculator {
+      background: #93acf6;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      margin-bottom: 15px;
+      font-size: 22px;
+      text-align: right;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      width: 60px;
+      height: 45px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #6e59b6;
+      color: white;
+    }
+
+    button:hover {
+      background: #705982;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .equal {
+      background: #ff9500;
+    }
+
+    .equal:hover {
+      background: #e08900;
+    }
+
+    .special {
+      background: #3a86ff;
+    }
+</style>
+<body>
+    <div class="calculator">
+  <input type="text" id="display" readonly>
+
+  <div class="row">
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="backspace()">⌫</button>
+    <button onclick="percentage()">%</button>
+    <button onclick="appendValue('/')">÷</button>
+  </div>
+
+  <div class="row">
+    <button onclick="square()">x²</button>
+    <button onclick="cube()">x³</button>
+    <button onclick="appendValue('(')">(</button>
+    <button onclick="appendValue(')')">)</button>
+  </div>
+
+  <div class="row">
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button onclick="appendValue('*')">×</button>
+  </div>
+
+  <div class="row">
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button onclick="appendValue('-')">−</button>
+  </div>
+
+  <div class="row">
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="appendValue('+')">+</button>
+  </div>
+
+  <div class="row">
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="appendValue('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+<script>
+const display = document.getElementById("display");
+function appendValue(value) {
+    display.value += value;
+  }
+
+  function clearDisplay() {
+    display.value = "";
+  }
+
+  function backspace() {
+    display.value = display.value.slice(0, -1);
+  }
+
+  function calculate() {
+    try {
+      display.value = eval(display.value);
+    } catch {
+      alert("Invalid Expression");
+    }
+  }
+
+  function percentage() {
+    try {
+      display.value = eval(display.value) / 100;
+    } catch {
+      alert("Invalid Input");
+    }
+  }
+
+  function square() {
+    try {
+      display.value = Math.pow(eval(display.value), 2);
+    } catch {
+      alert("Invalid Input");
+    }
+  }
+
+ function cube() {
+  let value = parseFloat(document.getElementById("display").value);
+  if (!isNaN(value)) {
+    document.getElementById("display").value = value * value * value;
+  } else {
+    alert("Enter a valid number");
+  }
+}
+document.addEventListener("keydown", function(e) {
+    if (!isNaN(e.key) || "+-*/().".includes(e.key)) {
+      appendValue(e.key);
+    } else if (e.key === "Enter") {
+      calculate();
+    } else if (e.key === "Backspace") {
+      backspace();
+    } else if (e.key === "Escape") {
+      clearDisplay();
+    }
+  });
+
+</script>
+</body>
+</html>
